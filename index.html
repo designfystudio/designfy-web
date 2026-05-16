@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Designfy Studio — Brand Identities for the Quietly Ambitious</title>
+  <meta name="description" content="Designfy Studio is a brand identity practice for studios, hospitality, and independent makers. Logo, type, voice, motion — every surface in lockstep." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,700;1,9..144,300;1,9..144,400&family=Inter+Tight:wght@400;500;600&display=swap" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" type="image/png" href="brand_assets/2.png" />
+</head>
+<body>
+
+  <!-- Loader -->
+  <div id="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <img class="loader-mark" src="brand_assets/2.png" alt="" />
+      <div class="loader-progress">
+        <div class="loader-bar"><div id="loader-bar-fill"></div></div>
+        <div class="loader-meta">
+          <span id="loader-percent">0</span><span class="loader-percent-sym">%</span>
+          <span class="loader-label">Loading</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fixed header -->
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Designfy Studio">
+      <img src="brand_assets/2.png" alt="" class="brand-mark" />
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#case-studies" data-scroll-to="case-studies">Cases</a>
+      <a href="#testimonials" data-scroll-to="testimonials">Voices</a>
+      <a href="#contact" data-scroll-to="contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Hero (100vh standalone) -->
+  <section class="hero-standalone" id="top">
+    <div class="hero-inner">
+      <span class="hero-eyebrow">Brand Identity Studio &nbsp;—&nbsp; Est. MMXIX</span>
+      <h1 class="hero-heading">
+        <span class="hero-line"><span class="hero-word">Your</span> <span class="hero-word"><em>Branding</em></span></span>
+        <span class="hero-line"><span class="hero-word">Should</span> <span class="hero-word"><em>Speak</em></span></span>
+        <span class="hero-line"><span class="hero-word">For</span> <span class="hero-word">You.</span></span>
+      </h1>
+      <p class="hero-tagline">Designfy Studio</p>
+    </div>
+    <div class="scroll-cue" aria-hidden="true">
+      <span class="scroll-cue-label">Scroll</span>
+      <span class="scroll-cue-track"><span class="scroll-cue-dot"></span></span>
+    </div>
+  </section>
+
+  <!-- Fixed canvas (reveals via circle-wipe as hero scrolls away) -->
+  <div class="canvas-wrap" id="canvas-wrap">
+    <canvas id="canvas"></canvas>
+  </div>
+
+  <!-- Stats dark overlay -->
+  <div id="dark-overlay" aria-hidden="true"></div>
+
+<!-- Scroll container (850vh) holds all scroll-bound sections -->
+  <div id="scroll-container">
+
+    <!-- 001 / Services -->
+    <section class="scroll-section section-content align-left"
+             data-enter="8" data-leave="20" data-animation="slide-left" id="services">
+      <div class="section-inner">
+        <span class="section-label">001 / Services</span>
+        <h2 class="section-heading">We build <em>identities</em>, not logos.</h2>
+        <p class="section-body">Your brand is more than a mark on a page; it&rsquo;s the first impression, the lasting memory, and the story people tell about you. We build that story from the ground up.</p>
+        <ul class="section-list">
+          <li>Brand Strategy</li>
+          <li>Visual Identity Design</li>
+          <li>Brand Guidelines</li>
+          <li>Social Media Assets</li>
+          <li>Marketing Collateral</li>
+          <li>Creative Direction</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 002 / Process -->
+    <section class="scroll-section section-content align-right"
+             data-enter="24" data-leave="38" data-animation="clip-reveal" id="process">
+      <div class="section-inner">
+        <span class="section-label">002 / Process</span>
+        <h2 class="section-heading">A four-act <em>method</em>.</h2>
+        <ol class="process-list">
+          <li class="process-row">
+            <span class="process-num">01</span>
+            <div class="process-body">
+              <span class="process-name">Discover</span>
+              <p class="process-desc">We listen — to founders, to silences, to the brand that already exists.</p>
+            </div>
+          </li>
+          <li class="process-row">
+            <span class="process-num">02</span>
+            <div class="process-body">
+              <span class="process-name">Define</span>
+              <p class="process-desc">Strategy, positioning, voice. A written core before a single mark.</p>
+            </div>
+          </li>
+          <li class="process-row">
+            <span class="process-num">03</span>
+            <div class="process-body">
+              <span class="process-name">Design</span>
+              <p class="process-desc">Logo, type, color, motion. Drawn until inevitable.</p>
+            </div>
+          </li>
+          <li class="process-row">
+            <span class="process-num">04</span>
+            <div class="process-body">
+              <span class="process-name">Deliver</span>
+              <p class="process-desc">A complete identity system — files, guidelines, and the confidence to use them.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 003 / Case Studies -->
+    <section class="scroll-section section-wide case-studies-section"
+             data-enter="42" data-leave="58" data-animation="fade-up" id="case-studies">
+      <div class="section-inner">
+        <header class="case-studies-header">
+          <div class="case-studies-intro">
+            <span class="section-label">003 / Case Studies</span>
+            <h2 class="section-heading case-studies-heading">Our <em>work</em>.</h2>
+            <p class="section-body case-studies-blurb">From startup founders to growing studios, here&rsquo;s a glimpse of the brands we&rsquo;ve given a voice, a face, and a reason to be unforgettable.</p>
+          </div>
+          <div class="case-studies-nav" aria-label="Carousel navigation">
+            <button class="case-arrow case-arrow-prev" type="button" aria-label="Previous case study">
+              <span aria-hidden="true">&larr;</span>
+            </button>
+            <button class="case-arrow case-arrow-next" type="button" aria-label="Next case study">
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+          </div>
+        </header>
+        <div class="case-studies-block">
+          <div class="case-studies-track" role="list">
+            <article class="case-card" role="listitem">
+              <a class="case-card-link" href="#" aria-label="Read case study: Koa & Storm">
+                <div class="case-card-media">
+                  <img class="case-card-image" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=60" alt="" loading="lazy" />
+                </div>
+                <div class="case-card-overlay">
+                  <span class="case-card-meta">Hospitality &nbsp;·&nbsp; 2025</span>
+                  <h3 class="case-card-title">Koa &amp; Storm</h3>
+                  <p class="case-card-desc">A surf-side restaurant identity built around salt, smoke, and the quiet pace of coastal mornings.</p>
+                  <span class="case-card-cta">Read more <span class="case-card-arrow" aria-hidden="true">&rarr;</span></span>
+                </div>
+              </a>
+            </article>
+            <article class="case-card" role="listitem">
+              <a class="case-card-link" href="#" aria-label="Read case study: Fold Atelier">
+                <div class="case-card-media">
+                  <img class="case-card-image" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=60" alt="" loading="lazy" />
+                </div>
+                <div class="case-card-overlay">
+                  <span class="case-card-meta">Fashion &nbsp;·&nbsp; 2024</span>
+                  <h3 class="case-card-title">Fold Atelier</h3>
+                  <p class="case-card-desc">Wordmark, custom display face, and editorial system for a slow-fashion atelier working quietly out of Antwerp.</p>
+                  <span class="case-card-cta">Read more <span class="case-card-arrow" aria-hidden="true">&rarr;</span></span>
+                </div>
+              </a>
+            </article>
+          </div>
+          <div class="case-dots" role="tablist" aria-label="Carousel pagination">
+            <button class="case-dot is-active" type="button" aria-label="Go to slide 1"></button>
+            <button class="case-dot" type="button" aria-label="Go to slide 2"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 004 / Testimonials -->
+    <section class="scroll-section section-wide testimonials-section"
+             data-enter="66" data-leave="80" data-animation="slide-right" id="testimonials">
+      <div class="section-inner testimonials-inner">
+        <div class="testimonials-intro">
+          <span class="section-label">004 / Client Testimonials</span>
+          <h2 class="section-heading">What clients <em>say</em>.</h2>
+          <p class="section-body">Drag the top card &mdash; or use the button &mdash; to leaf through quietly.</p>
+          <button class="testimonial-next" type="button" aria-label="Show next testimonial">
+            <span class="testimonial-next-label">Next voice</span>
+            <span class="testimonial-next-arrow" aria-hidden="true">&rarr;</span>
+          </button>
+        </div>
+        <div class="testimonials-block">
+          <div class="testimonials-deck" aria-label="Client testimonials">
+            <article class="testimonial-card" data-index="0">
+              <img class="testimonial-avatar" src="https://i.pravatar.cc/220?img=12" alt="" />
+              <p class="testimonial-quote">&ldquo;Designfy didn&rsquo;t just give us a logo &mdash; they gave us a worldview. Three months in, we still find new ways to apply it.&rdquo;</p>
+              <span class="testimonial-author">Marcus L. &nbsp;·&nbsp; Founder, Northline</span>
+            </article>
+            <article class="testimonial-card" data-index="1">
+              <img class="testimonial-avatar" src="https://i.pravatar.cc/220?img=32" alt="" />
+              <p class="testimonial-quote">&ldquo;It felt like collaborating with a senior creative director and a strategist rolled into one. Worth every quiet penny.&rdquo;</p>
+              <span class="testimonial-author">Sara V. &nbsp;·&nbsp; Co-founder, Fold Atelier</span>
+            </article>
+            <article class="testimonial-card" data-index="2">
+              <img class="testimonial-avatar" src="https://i.pravatar.cc/220?img=47" alt="" />
+              <p class="testimonial-quote">&ldquo;Retention shot up 18% after the rebrand. Customers actually mention the new identity in reviews &mdash; unprompted.&rdquo;</p>
+              <span class="testimonial-author">David K. &nbsp;·&nbsp; Owner, Tidemark Coffee</span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 005 / Stats -->
+    <section class="scroll-section section-stats"
+             data-enter="82" data-leave="90" data-animation="stagger-up" data-overlay="true">
+      <div class="section-inner stats-inner">
+        <span class="section-label">005 / In Numbers</span>
+        <h2 class="section-heading stats-heading">Quietly, since <em>2018</em>.</h2>
+        <div class="stats-grid">
+          <div class="stat">
+            <span class="stat-number" data-value="100" data-decimals="0">0</span><span class="stat-suffix">+</span>
+            <span class="stat-label">Clients</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number" data-value="8" data-decimals="0">0</span><span class="stat-suffix">yrs</span>
+            <span class="stat-label">Of practice</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number" data-value="99" data-decimals="0">0</span><span class="stat-suffix">%</span>
+            <span class="stat-label">Client satisfaction</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 006 / Contact (persistent) -->
+    <section class="scroll-section section-content align-right"
+             data-enter="90" data-leave="98" data-animation="scale-up" data-persist="true" id="contact">
+      <div class="section-inner">
+        <span class="section-label">006 / Contact &nbsp;—&nbsp; Replies within two working days</span>
+        <h2 class="section-heading">Let&rsquo;s make something <em>inevitable</em>.</h2>
+        <p class="section-body">Tell us about the studio you&rsquo;re starting, the rebrand you&rsquo;ve been quietly drafting, or the system that&rsquo;s outgrown itself. We take three commissions per quarter.</p>
+        <a class="cta-button" href="mailto:ayrahaider1932@gmail.com?subject=New%20Commission%20Inquiry">
+          <span class="cta-label">Write to us</span>
+          <span class="cta-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Global footer (fades in at end) -->
+    <footer class="site-footer" id="footer" aria-label="Footer">
+      <div class="footer-inner">
+        <div class="footer-col footer-brand">
+          <img class="footer-mark" src="brand_assets/2.png" alt="" />
+          <div class="footer-brand-text">
+            <span class="footer-word">Designfy Studio</span>
+            <span class="footer-tag">Brand identity practice &nbsp;—&nbsp; Est. MMXIX</span>
+          </div>
+        </div>
+        <div class="footer-col footer-contact">
+          <span class="footer-label">Contact</span>
+          <a class="footer-email" href="mailto:ayrahaider1932@gmail.com">ayrahaider1932@gmail.com</a>
+        </div>
+        <div class="footer-col footer-social-col">
+          <span class="footer-label">Elsewhere</span>
+          <ul class="footer-social">
+            <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="https://www.behance.net/" target="_blank" rel="noopener noreferrer">Behance <span aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">&rarr;</span></a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-meta">&copy; Designfy Studio &nbsp;—&nbsp; MMXIX&ndash;MMXXVI &nbsp;·&nbsp; Designed in-house</p>
+    </footer>
+
+  </div>
+
+  <!-- Grain overlay (always on top, never interactive) -->
+  <div id="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,19 @@
+# Claude tooling
+.claude/
+
+# Local dev artifacts
+verify_shots/
+
+# Source media (frames in frames/ and frames2/ are what the site loads)
+*.mp4
+
+# OS junk
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
+*.swp
