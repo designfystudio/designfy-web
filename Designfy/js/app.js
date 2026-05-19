@@ -18,15 +18,14 @@ const VIDEO2_SCRUB_END   = 0.94;
 const HERO_FADE_END   = 0.067;
 const WIPE_START      = 0.01;
 const WIPE_END        = 0.07;
-// Brief canvas dip during the V1→V2 handoff so the swap reads as a transition, not a cut.
+// Crossfade window between V1 last frame and V2 first frame — no opacity dip.
 const CANVAS_HANDOFF_START   = 0.38;
 const CANVAS_HANDOFF_END     = 0.42;
-const CANVAS_HANDOFF_OPACITY = 0.25;
-const STATS_OVERLAY_ENTER = 0.82;
-const STATS_OVERLAY_LEAVE = 0.90;
-const FOOTER_FADE_IN_START = 0.94;
-const FOOTER_FADE_IN_END   = 0.985;
-const CONTACT_FADEOUT_START = 0.965;
+const STATS_OVERLAY_ENTER = 0.90;
+const STATS_OVERLAY_LEAVE = 0.96;
+const FOOTER_FADE_IN_START = 0.985;
+const FOOTER_FADE_IN_END   = 0.999;
+const CONTACT_FADEOUT_START = 0.98;
 const CONTACT_FADEOUT_END   = 0.99;
 const LOADER_MIN_DURATION_MS = 5000;
 
@@ -284,10 +283,16 @@ function setupSectionAnimation(section) {
   // ~±10% of scroll progress around midpoint. Use a soft fade at the edges.
   const midpoint = (enter + leave) / 2;
   const visHalfWidth = Math.max(0.085, (leave - enter) * 0.7);
-  const visIn  = midpoint - visHalfWidth;
-  const visMid = midpoint - visHalfWidth * 0.7;
+  let visIn  = midpoint - visHalfWidth;
+  let visMid = midpoint - visHalfWidth * 0.7;
   const visOut = midpoint + visHalfWidth * 0.7;
   const visEnd = midpoint + visHalfWidth;
+  // Prevent sections from fading in before their own scroll entry point
+  if (visIn < enter) {
+    const diff = enter - visIn;
+    visIn  += diff;
+    visMid += diff;
+  }
 
   ScrollTrigger.create({
     trigger: scrollEl,
@@ -435,16 +440,8 @@ function setupHeroTransition() {
       const radius = w * 78;
       canvasWrap.style.clipPath = `circle(${radius}% at 50% 50%)`;
 
-      // Canvas dips briefly during the V1→V2 handoff so the source swap reads as a
-      // transition. Returns to full opacity for Video 2's scrub from section 3 on.
-      let canvasOp = 1;
-      if (p >= CANVAS_HANDOFF_START && p < CANVAS_HANDOFF_END) {
-        const mid = (CANVAS_HANDOFF_START + CANVAS_HANDOFF_END) / 2;
-        const half = (CANVAS_HANDOFF_END - CANVAS_HANDOFF_START) / 2;
-        const k = 1 - Math.abs(p - mid) / half;
-        canvasOp = 1 - (1 - CANVAS_HANDOFF_OPACITY) * k;
-      }
-      canvasWrap.style.opacity = canvasOp.toFixed(3);
+      // Canvas stays at full opacity — crossfade between V1/V2 is handled at the draw level.
+      canvasWrap.style.opacity = "1";
 
       // Footer fade-in near the end
       if (footerEl) {
@@ -458,24 +455,34 @@ function setupHeroTransition() {
         footerEl.classList.toggle("is-visible", fop > 0.5);
       }
 
-      // Frame scrub — Video 1 across [0, 0.38], hold last V1 frame through the handoff,
-      // then Video 2 across [0.42, 0.94]. After 0.94, hold V2's last frame.
-      let sourceArr, count, idx;
-      if (p < VIDEO2_SCRUB_START) {
-        sourceArr = frames;
-        count = FRAME_COUNT;
+      // Frame scrub with smooth crossfade in the V1→V2 handoff window.
+      if (p < CANVAS_HANDOFF_START) {
+        // Pure Video 1
         const t = Math.min(1, Math.max(0, (p - VIDEO1_SCRUB_START) / (VIDEO1_SCRUB_END - VIDEO1_SCRUB_START)));
-        idx = Math.min(Math.floor(t * count), count - 1);
+        const fi = Math.min(Math.floor(t * FRAME_COUNT), FRAME_COUNT - 1);
+        if (fi !== currentFrame || frames !== currentSource) {
+          currentFrame = fi; currentSource = frames;
+          requestAnimationFrame(() => drawFrame(frames, fi));
+        }
+      } else if (p < CANVAS_HANDOFF_END) {
+        // Crossfade: blend last V1 frame into first V2 frame over the handoff window.
+        const blend = (p - CANVAS_HANDOFF_START) / (CANVAS_HANDOFF_END - CANVAS_HANDOFF_START);
+        currentSource = null; // not a single-source frame
+        requestAnimationFrame(() => {
+          ctx.globalAlpha = 1;
+          drawFrame(frames, FRAME_COUNT - 1);
+          ctx.globalAlpha = blend;
+          drawFrame(frames2, 0);
+          ctx.globalAlpha = 1;
+        });
       } else {
-        sourceArr = frames2;
-        count = FRAME_COUNT_2;
+        // Pure Video 2
         const t = Math.min(1, Math.max(0, (p - VIDEO2_SCRUB_START) / (VIDEO2_SCRUB_END - VIDEO2_SCRUB_START)));
-        idx = Math.min(Math.floor(t * count), count - 1);
-      }
-      if (idx !== currentFrame || sourceArr !== currentSource) {
-        currentFrame = idx;
-        currentSource = sourceArr;
-        requestAnimationFrame(() => drawFrame(currentSource, currentFrame));
+        const fi = Math.min(Math.floor(t * FRAME_COUNT_2), FRAME_COUNT_2 - 1);
+        if (fi !== currentFrame || frames2 !== currentSource) {
+          currentFrame = fi; currentSource = frames2;
+          requestAnimationFrame(() => drawFrame(frames2, fi));
+        }
       }
     },
   });
@@ -499,7 +506,7 @@ function playHeroEntrance() {
       ease: "power4.out",
     }, 0.25)
     .to(tagline, { opacity: 1, duration: 0.9, ease: "power2.out" }, 0.9)
-    .to(cue, { opacity: 1, duration: 0.8, ease: "power2.out" }, 1.5);
+    .to(cue, { opacity: 1, duration: 0.8, ease: "power2.out" }, 1.4);
 }
 
 /* ============================================================
@@ -515,8 +522,10 @@ function setupNav() {
       else if (target === "process") p = 0.31;
       else if (target === "case-studies") p = 0.50;
       else if (target === "testimonials") p = 0.73;
-      else if (target === "stats") p = 0.86;
-      else if (target === "contact") p = 0.94;
+      else if (target === "founder") p = 0.86;
+      else if (target === "stats") p = 0.93;
+      else if (target === "contact") p = 0.97;
+      else if (target === "faq") p = 0.99;
       const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
       lenis.scrollTo(window.innerHeight + (totalScroll - window.innerHeight) * p, {
         duration: 1.6,
@@ -582,13 +591,13 @@ function setupTestimonialDeck() {
   const cards = Array.from(deck.querySelectorAll(".testimonial-card"));
   if (cards.length < 1) return;
 
-  const slots = ["is-front", "is-middle", "is-back"];
+  const slots = ["is-front", "is-middle", "is-back", "is-hidden"];
   let positions = slots.slice(0, cards.length);
 
   function render() {
     cards.forEach((c, i) => {
-      c.classList.remove("is-front", "is-middle", "is-back");
-      c.classList.add(positions[i]);
+      c.classList.remove("is-front", "is-middle", "is-back", "is-hidden");
+      if (positions[i]) c.classList.add(positions[i]);
       // Clear any inline transform left over from a drag
       c.style.transform = "";
       c.style.transition = "";
@@ -647,6 +656,46 @@ function setupTestimonialDeck() {
 }
 
 /* ============================================================
+   Founder section — zoom-parallax on scroll
+   ============================================================ */
+function setupFounderParallax() {
+  const section = document.querySelector(".founder-section");
+  if (!section) return;
+  const enter = parseFloat(section.dataset.enter) / 100;
+  const leave = parseFloat(section.dataset.leave) / 100;
+  const layers = section.querySelectorAll("[data-fp-scale]");
+
+  ScrollTrigger.create({
+    trigger: scrollEl,
+    start: "top top",
+    end: "bottom bottom",
+    scrub: true,
+    onUpdate: (self) => {
+      const p = self.progress;
+      let t = (p - enter) / (leave - enter);
+      t = Math.max(0, Math.min(1, t));
+      layers.forEach((el) => {
+        const maxScale = parseFloat(el.dataset.fpScale);
+        const scale = 1 + (maxScale - 1) * t;
+        el.style.transform = `scale(${scale.toFixed(4)})`;
+      });
+    },
+  });
+}
+
+/* ============================================================
+   FAQ accordion
+   ============================================================ */
+function setupFAQ() {
+  document.querySelectorAll(".faq-question").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const item = btn.closest(".faq-item");
+      item.classList.toggle("is-open");
+    });
+  });
+}
+
+/* ============================================================
    Resize handling
    ============================================================ */
 let resizeTimer;
@@ -677,6 +726,8 @@ async function boot() {
   setupNav();
   setupCaseStudiesCarousel();
   setupTestimonialDeck();
+  setupFounderParallax();
+  setupFAQ();
 
   // Run preload + 5s loader animation in parallel — whichever takes longer wins.
   await Promise.all([

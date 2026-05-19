@@ -97,13 +97,14 @@ em { font-style: italic; font-family: var(--font-display); font-weight: 300; }
    ======================================================================== */
 .site-header {
   position: fixed; top: 0; left: 0; right: 0; z-index: 200;
-  height: 128px;
+  height: 76px;
   padding: 0 5vw;
   display: flex; justify-content: space-between; align-items: center;
   background: rgba(0, 0, 0, 0.55);
   backdrop-filter: blur(14px) saturate(120%);
   -webkit-backdrop-filter: blur(14px) saturate(120%);
   border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  overflow: visible;
 }
 .brand {
   display: flex; align-items: center; gap: 18px;
@@ -111,7 +112,7 @@ em { font-style: italic; font-family: var(--font-display); font-weight: 300; }
   transition: color 0.2s var(--ease-out);
 }
 .brand-mark {
-  width: 120px; height: 120px;
+  width: 180px; height: auto;
   filter: brightness(1.05);
   transition: transform 0.3s var(--ease-out);
 }
@@ -282,7 +283,7 @@ em { font-style: italic; font-family: var(--font-display); font-weight: 300; }
 #scroll-container {
   position: relative;
   width: 100%;
-  height: 1000vh;
+  height: 1400vh;
   z-index: 10;
 }
 .scroll-section {
@@ -572,6 +573,24 @@ em { font-style: italic; font-family: var(--font-display); font-weight: 300; }
 .cta-button:hover .cta-arrow {
   transform: translateX(6px);
 }
+.hero-cta {
+  display: inline-flex; align-items: center; gap: 14px;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.88rem;
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  color: var(--bg);
+  background: var(--text-primary);
+  padding: 17px 34px;
+  margin-top: 44px;
+  border-radius: 2px;
+  opacity: 0;
+  transition: background 0.25s var(--ease-out), transform 0.25s var(--ease-out);
+}
+.hero-cta:hover { background: rgba(242, 237, 227, 0.86); transform: translateY(-2px); }
+.hero-cta-arrow { display: inline-block; transition: transform 0.25s var(--ease-out); }
+.hero-cta:hover .hero-cta-arrow { transform: translateX(5px); }
 .contact-email {
   display: block;
   font-family: var(--font-body);
@@ -674,9 +693,14 @@ em { font-style: italic; font-family: var(--font-display); font-weight: 300; }
   transition: color 0.22s var(--ease-out), gap 0.22s var(--ease-out);
   width: max-content;
 }
-.footer-social a span { transition: transform 0.22s var(--ease-out); }
 .footer-social a:hover { color: var(--accent-hot); gap: 16px; }
-.footer-social a:hover span { transform: translateX(4px); }
+
+.social-icon {
+  flex-shrink: 0;
+  opacity: 0.75;
+  transition: opacity 0.22s var(--ease-out);
+}
+.footer-social a:hover .social-icon { opacity: 1; }
 .footer-meta {
   font-family: var(--font-body);
   font-weight: 500;
@@ -733,17 +757,21 @@ em { font-style: italic; font-family: var(--font-display); font-weight: 300; }
   width: 100%;
 }
 
-/* Case studies & testimonials are constrained to the left half so Video 2
-   (fixed canvas on the right 50vw) has clear space on the right. */
 .scroll-section.case-studies-section,
 .scroll-section.testimonials-section {
   justify-content: flex-start;
-  padding-left: 6vw;
+  padding-left: 5vw;
   padding-right: 52vw;
 }
 .case-studies-section .section-inner,
 .testimonials-section .section-inner {
-  max-width: 42vw;
+  max-width: 100%;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(18px) saturate(130%);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  padding: 36px 40px;
+  border-radius: 6px;
+  border: 1px solid var(--divider);
 }
 
 /* ========================================================================
@@ -922,10 +950,10 @@ em { font-style: italic; font-family: var(--font-display); font-weight: 300; }
    Testimonials shuffle deck
    ======================================================================== */
 .testimonials-inner {
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-  align-items: flex-start;
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 28px;
+  align-items: center;
 }
 .testimonials-intro { display: flex; flex-direction: column; gap: 0; }
 .testimonials-intro .section-label { margin-bottom: 18px; }
@@ -957,21 +985,21 @@ em { font-style: italic; font-family: var(--font-display); font-weight: 300; }
 .testimonial-next:hover .testimonial-next-arrow { transform: translateX(6px); }
 
 .testimonials-block {
-  display: flex; align-items: center; justify-content: flex-start;
-  min-height: 320px;
+  display: flex; align-items: center; justify-content: center;
+  min-height: 340px;
   width: 100%;
 }
 .testimonials-deck {
   position: relative;
   width: 300px;
-  height: 320px;
+  height: 340px;
   margin: 0;
 }
 .testimonial-card {
   position: absolute;
   top: 0; left: 0;
   width: 300px;
-  height: 320px;
+  height: 340px;
   display: flex; flex-direction: column; align-items: center;
   justify-content: center;
   gap: 16px;
@@ -997,11 +1025,17 @@ em { font-style: italic; font-family: var(--font-display); font-weight: 300; }
 .testimonial-card.is-front:active { cursor: grabbing; }
 .testimonial-card.is-middle {
   z-index: 2;
-  transform: rotate(0deg) translate3d(28%, 8px, 0);
+  transform: rotate(0deg) translate3d(24px, 8px, 0);
 }
 .testimonial-card.is-back {
   z-index: 1;
-  transform: rotate(6deg) translate3d(54%, 14px, 0);
+  transform: rotate(6deg) translate3d(48px, 14px, 0);
+}
+.testimonial-card.is-hidden {
+  z-index: 0;
+  opacity: 0;
+  pointer-events: none;
+  transform: rotate(8deg) translate3d(64px, 18px, 0);
 }
 .testimonial-avatar {
   width: 72px; height: 72px;
@@ -1039,7 +1073,7 @@ em { font-style: italic; font-family: var(--font-display); font-weight: 300; }
 @media (max-width: 768px) {
   body { font-size: 16px; }
 
-  #scroll-container { height: 800vh; }
+  #scroll-container { height: 1100vh; }
 
   .site-header {
     height: 96px;
@@ -1144,9 +1178,10 @@ em { font-style: italic; font-family: var(--font-display); font-weight: 300; }
     grid-template-columns: 1fr;
     gap: 28px;
   }
-  .testimonials-block { min-height: 420px; }
-  .testimonials-deck { width: 280px; height: 380px; margin-left: 0; }
-  .testimonial-card { width: 280px; height: 380px; padding: 28px 22px; gap: 16px; }
+  .testimonials-inner { grid-template-columns: 1fr; gap: 28px; }
+  .testimonials-block { min-height: 380px; justify-content: flex-start; }
+  .testimonials-deck { width: 300px; height: 340px; margin-left: 0; }
+  .testimonial-card { width: 300px; height: 340px; padding: 28px 22px; gap: 16px; }
   .testimonial-card.is-middle { transform: rotate(0deg) translate3d(22%, 6px, 0); }
   .testimonial-card.is-back { transform: rotate(6deg) translate3d(44%, 12px, 0); }
   .testimonial-avatar { width: 88px; height: 88px; }
@@ -1173,3 +1208,100 @@ em { font-style: italic; font-family: var(--font-display); font-weight: 300; }
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ========================================================================
+   About Founder section
+   ======================================================================== */
+.founder-section {
+  display: flex; align-items: center;
+  padding-left: 6vw;
+  padding-right: 52vw;
+}
+.founder-inner {
+  display: flex; gap: 4vw; align-items: flex-start;
+  width: 100%;
+}
+.founder-image-block {
+  flex: 0 0 auto;
+  width: min(240px, 22vw);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.fp-main {
+  overflow: hidden;
+  transform-origin: center bottom;
+}
+.founder-photo {
+  width: 100%; aspect-ratio: 3 / 4;
+  object-fit: cover;
+  filter: grayscale(0.3);
+  display: block;
+}
+.fp-thumbs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.fp-thumb {
+  overflow: hidden;
+  transform-origin: center top;
+}
+.fp-thumb img {
+  width: 100%; aspect-ratio: 3 / 2;
+  object-fit: cover;
+  filter: grayscale(0.35);
+  display: block;
+}
+.founder-text-block { flex: 1; }
+.founder-bio { max-width: 38ch; font-size: 1.05rem; line-height: 1.75; color: var(--text-muted); margin-top: 1.2rem; }
+
+/* Contact section — slightly enlarged */
+#contact .section-heading {
+  font-size: clamp(3.4rem, 7vw, 6.2rem);
+}
+#contact .section-inner {
+  max-width: 44vw;
+}
+
+@media (max-width: 768px) {
+  .founder-section { padding-left: 6vw; padding-right: 6vw; }
+  .founder-inner { flex-direction: column; gap: 2rem; }
+  .founder-image-block { flex: none; width: 100%; max-width: 300px; }
+  .fp-thumbs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+}
+
+/* ========================================================================
+   FAQ section
+   ======================================================================== */
+.faq-section .section-inner { max-width: 780px; }
+.faq-list { display: flex; flex-direction: column; margin-top: 3rem; }
+.faq-item { border-top: 1px solid var(--divider); }
+.faq-item:last-child { border-bottom: 1px solid var(--divider); }
+.faq-question {
+  width: 100%; display: flex; justify-content: space-between; align-items: center;
+  gap: 1rem; padding: 1.4rem 0;
+  font-family: var(--font-body); font-size: 0.98rem; font-weight: 500;
+  color: var(--text-primary); cursor: pointer; text-align: left;
+  background: none; border: 0;
+}
+.faq-question:hover { color: var(--accent-hot); }
+.faq-icon {
+  font-size: 1.3rem; color: var(--text-muted);
+  transition: transform 0.35s var(--ease-out); flex-shrink: 0; line-height: 1;
+}
+.faq-item.is-open .faq-icon { transform: rotate(45deg); color: var(--text-primary); }
+.faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.45s var(--ease-out); }
+.faq-item.is-open .faq-answer { max-height: 220px; }
+.faq-answer p { padding-bottom: 1.4rem; color: var(--text-muted); font-size: 0.93rem; line-height: 1.75; }
+
+/* ========================================================================
+   Contact details (email + phone beneath CTA)
+   ======================================================================== */
+.contact-details {
+  display: flex; flex-direction: column; gap: 0.35rem; margin-top: 2rem;
+}
+.contact-detail-link {
+  color: var(--text-muted); font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  transition: color 0.2s var(--ease-out);
+}
+.contact-detail-link:hover { color: var(--text-primary); }
